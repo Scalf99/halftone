@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Halftone: photos to risograph plates</title>
+    <meta name="description" content="Turn a photo into print-ready risograph plates. Everything runs in your browser." />
+    <meta name="theme-color" content="#1d1f23" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <main class="stage" id="stage">
+      <canvas id="view" tabindex="0" role="img" aria-label="Print preview. Arrow keys move, plus and minus zoom, 0 fits the page."></canvas>
+      <div class="bar" role="group" aria-label="Preview">
+        <div id="plates" class="choices" role="group" aria-label="Show inks"></div>
+        <div class="choices">
+          <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+          <button type="button" id="zoom-fit">Fit page</button>
+          <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+        </div>
+      </div>
+      <p id="far" class="far" hidden>Zoom in to see the dots</p>
+      <p class="drop" aria-hidden="true">Drop your photo here</p>
+    </main>
+
+    <form class="panel" id="panel">
+      <header>
+        <h1>Halftone</h1>
+        <p>Turn a photo into plates for a risograph. It stays on your device.</p>
+      </header>
+
+      <section>
+        <input type="file" id="file" accept="image/*" class="hidden-input" />
+        <label for="file" class="button">Open a photo</label>
+        <p id="photo-name" class="hint">Showing the sample. You can also drop or paste a photo.</p>
+      </section>
+
+      <fieldset>
+        <legend>Inks</legend>
+        <div id="inks"></div>
+        <button type="button" id="add-ink" class="quiet">Add an ink</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>Screen</legend>
+        <div class="segments" id="shapes">
+          <label><input type="radio" name="shape" value="round" /><span>Dots</span></label>
+          <label><input type="radio" name="shape" value="line" /><span>Lines</span></label>
+          <label><input type="radio" name="shape" value="diamond" /><span>Diamonds</span></label>
+          <label><input type="radio" name="shape" value="grain" /><span>Grain</span></label>
+        </div>
+        <label class="row"><span>Lines per inch</span><output for="lpi"></output><input type="range" id="lpi" min="8" max="85" /></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Tone</legend>
+        <label class="row"><span>Brightness</span><output for="brightness"></output><input type="range" id="brightness" min="-100" max="100" /></label>
+        <label class="row"><span>Contrast</span><output for="contrast"></output><input type="range" id="contrast" min="-100" max="100" /></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Page</legend>
+        <div class="pair">
+          <label>Size<select id="size"></select></label>
+          <label>Paper<select id="paper"></select></label>
+        </div>
+        <label class="check"><input type="checkbox" id="fill" />Crop the photo to fill the page</label>
+        <label class="check"><input type="checkbox" id="marks" />Add registration marks</label>
+        <label>Resolution<select id="dpi"><option value="600">600 dpi</option><option value="300">300 dpi</option></select></label>
+      </fieldset>
+
+      <footer>
+        <button type="submit" class="button primary" id="export"><span class="fill"></span><span class="label">Export plates</span></button>
+        <p id="status" class="hint" role="status"></p>
+      </footer>
+    </form>
+  </body>
+</html>
